@@ -16,7 +16,7 @@ export function formatDate(date: Date): string {
     year: "numeric",
   }).formatToParts(date)
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ""
-  return `${Number(get("day"))}/${get("month")}/${get("year")}`
+  return `${String(Number(get("day")))}/${get("month")}/${get("year")}`
 }
 
 export function formatDateTime(date: Date): string {
