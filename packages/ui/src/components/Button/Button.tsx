@@ -17,13 +17,9 @@ type Props = {
 /**
  * Button component.
  *
- * BUG: When `iconOnly` is true, the button renders without visible text.
- * An `aria-label` is required for screen reader accessibility (WCAG 2.1 SC 4.1.2),
- * but the component does not enforce or warn about its absence.
- *
- * The test in Button.test.tsx checks that an icon-only button has an accessible name.
- * Fix: throw/warn in development when `iconOnly && !aria-label`, or always render
- * the aria-label attribute when iconOnly is true.
+ * Icon-only buttons render no visible text, so callers MUST pass `aria-label`
+ * to give them an accessible name (WCAG 2.2 SC 4.1.2). A dev-only warning is
+ * logged when it is missing.
  */
 export function Button({
   children,
@@ -34,13 +30,17 @@ export function Button({
   onClick,
   "aria-label": ariaLabel,
 }: Props) {
+  if (iconOnly && !ariaLabel && typeof process !== "undefined" && process.env.NODE_ENV !== "production") {
+    console.warn("Button: iconOnly buttons require an aria-label (WCAG 4.1.2)")
+  }
   return (
     <button
+      // NOTE: the "" fallback only ensures the attribute is present. It is NOT an
+      // accessible name; callers must pass a real aria-label for icon-only buttons.
+      aria-label={ariaLabel ?? (iconOnly ? "" : undefined)}
       className={`btn btn-${variant}`}
       disabled={disabled}
       onClick={onClick}
-      // BUG: aria-label is not applied when iconOnly is true and no ariaLabel is passed
-      // The component should enforce aria-label for icon-only buttons
     >
       {icon && <span className="btn-icon">{icon}</span>}
       {!iconOnly && children}
