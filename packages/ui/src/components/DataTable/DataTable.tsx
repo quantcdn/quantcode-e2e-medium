@@ -14,8 +14,7 @@ type Props<T extends Record<string, unknown>> = {
 }
 
 /**
- * DataTable with client-side sorting. Clicking the active sortable column
- * toggles direction via the functional setState form; a new column resets to asc.
+ * DataTable with client-side sorting.
  */
 export function DataTable<T extends Record<string, unknown>>({ data, columns }: Props<T>) {
   const [sortKey, setSortKey] = useState<keyof T | null>(null)

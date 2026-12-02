@@ -1,9 +1,5 @@
 /**
  * Date formatting utilities.
- *
- * formatDate returns D/MM/YYYY (en-AU order). en-AU zero-pads the day even
- * with `day: "numeric"`, so the parts are read via formatToParts and the day
- * is converted with Number() to drop the padding.
  */
 export function formatDate(date: Date): string {
   const parts = new Intl.DateTimeFormat("en-AU", {
