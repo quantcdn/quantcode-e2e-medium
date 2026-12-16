@@ -34,11 +34,18 @@ export function Button({
   onClick,
   "aria-label": ariaLabel,
 }: Props) {
+  if (iconOnly && !ariaLabel && process.env.NODE_ENV !== "production") {
+    console.warn("Button: icon-only buttons require an aria-label (WCAG 4.1.2)")
+  }
+  const childLabel = typeof children === "string" ? children : undefined
+  // "Button" is a last-resort fallback so icon-only buttons always have an accessible name
+  const label = ariaLabel || (iconOnly ? childLabel || "Button" : undefined)
   return (
     <button
       className={`btn btn-${variant}`}
       disabled={disabled}
       onClick={onClick}
+      aria-label={label}
       // BUG: aria-label is not applied when iconOnly is true and no ariaLabel is passed
       // The component should enforce aria-label for icon-only buttons
     >
