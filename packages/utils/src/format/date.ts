@@ -1,5 +1,8 @@
 /**
  * Date formatting utilities.
+ *
+ * formatDate returns D/MM/YYYY (en-AU order, non-padded day, padded month).
+ * Built from formatToParts because Intl's en-AU output pads the day ("01/03/2024").
  */
 export function formatDate(date: Date): string {
   const parts = new Intl.DateTimeFormat("en-AU", {
@@ -7,9 +10,8 @@ export function formatDate(date: Date): string {
     month: "2-digit",
     year: "numeric",
   }).formatToParts(date)
-  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? ""
-  const day = String(Number(part("day")))
-  return `${day}/${part("month")}/${part("year")}`
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ""
+  return `${Number(get("day"))}/${get("month")}/${get("year")}`
 }
 
 export function formatDateTime(date: Date): string {

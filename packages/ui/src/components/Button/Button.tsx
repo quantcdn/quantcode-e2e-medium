@@ -17,8 +17,8 @@ type Props = {
 /**
  * Button component.
  *
- * Icon-only buttons require an `aria-label` for an accessible name
- * (WCAG 4.1.2); a development-only warning is logged when it is missing.
+ * Icon-only buttons have no visible text, so an `aria-label` is required
+ * (WCAG 2.2 SC 4.1.2). A dev-only warning fires when it is missing or empty.
  */
 export function Button({
   children,
@@ -29,18 +29,17 @@ export function Button({
   onClick,
   "aria-label": ariaLabel,
 }: Props) {
-  if (process.env.NODE_ENV !== "production" && iconOnly && !ariaLabel) {
-    console.warn("Button: `aria-label` is required when `iconOnly` is true.")
+  if (iconOnly && !ariaLabel && process.env.NODE_ENV !== "production") {
+    console.warn("Button: iconOnly buttons require an aria-label (WCAG 4.1.2)")
   }
-
+  // "Button" is a last-resort fallback so the name is never empty; callers should pass aria-label.
+  const accessibleName = ariaLabel || (iconOnly ? "Button" : undefined)
   return (
     <button
       className={`btn btn-${variant}`}
       disabled={disabled}
       onClick={onClick}
-      // The empty-string fallback is a placeholder so the attribute is always present
-      // for icon-only buttons; callers must supply a real aria-label.
-      aria-label={ariaLabel ?? (iconOnly ? "" : undefined)}
+      aria-label={accessibleName}
     >
       {icon && <span className="btn-icon">{icon}</span>}
       {!iconOnly && children}

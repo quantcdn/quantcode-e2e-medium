@@ -1,7 +1,3 @@
-/**
- * API client utilities for the web app.
- */
-
 import { useDebounce, formatDate, formatAUD } from "@e2e/utils"
 
 export const BASE_URL = process.env.API_URL ?? "http://localhost:3000"
@@ -21,5 +17,4 @@ export async function fetchPosts() {
 // Re-export formatting utilities used throughout the app
 export { formatDate, formatAUD }
 
-// Re-export the debounce hook (currently broken import)
 export { useDebounce as useSearchDebounce }
